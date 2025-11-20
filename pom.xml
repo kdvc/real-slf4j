@@ -1,6 +1,9 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<?xml version="1.0" encoding="UTF-8" ?>
+<project
+    xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"
+>
 
   <modelVersion>4.0.0</modelVersion>
 
@@ -129,12 +132,10 @@
   </dependencyManagement>
 
   <distributionManagement>
-
     <repository>
       <id>sonatype-nexus-staging</id>
       <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
     </repository>
-
   </distributionManagement>
 
   <developers>
@@ -159,7 +160,8 @@
           <detectLinks>true</detectLinks>
           <doctitle>SLF4J project modules ${project.version}</doctitle>
           <windowtitle>SLF4J javadoc</windowtitle>
-          <bottom><![CDATA[Copyright  &copy; 2005-{currentYear} QOS.CH Sarl. All rights reserved]]></bottom>
+          <bottom
+                    ><![CDATA[Copyright  &copy; 2005-{currentYear} QOS.CH Sarl. All rights reserved]]></bottom>
           <linksource>true</linksource>
           <additionalOptions>
             <additionalOption>-Xdoclint:none</additionalOption>
@@ -167,7 +169,8 @@
           <groups>
             <group>
               <title>SLF4J API packages</title>
-              <packages>org.slf4j:org.slf4j.spi:org.slf4j.event:org.slf4j.helpers</packages>
+              <packages
+                            >org.slf4j:org.slf4j.spi:org.slf4j.event:org.slf4j.helpers</packages>
             </group>
 
             <group>
@@ -217,6 +220,41 @@
           </groups>
 
         </configuration>
+      </plugin>
+      <plugin>
+          <groupId>com.diffplug.spotless</groupId>
+          <artifactId>spotless-maven-plugin</artifactId>
+          <version>2.19.0</version> <!-- Verifique a versão mais recente -->
+          <configuration>
+              <java>
+                  <googleJavaFormat />
+              </java>
+          </configuration>
+          <executions>
+              <execution>
+                  <goals>
+                      <goal>apply</goal>
+                  </goals>
+              </execution>
+          </executions>
+      </plugin>
+      <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-pmd-plugin</artifactId>
+          <version>3.14.0</version>
+          <configuration>
+              <rulesets>
+                  <ruleset>${project.basedir}/../.pmd.xml</ruleset>
+              </rulesets>
+          </configuration>
+          <executions>
+              <execution>
+                  <phase>validate</phase>
+                  <goals>
+                      <goal>check</goal>
+                  </goals>
+              </execution>
+          </executions>
       </plugin>
     </plugins>
   </build>
